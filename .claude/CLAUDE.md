@@ -12,7 +12,7 @@ uv build           # build package
 uv run ruff check                # lint
 uv run ruff format               # format
 uv run pyrefly check             # type check (strict preset)
-pre-commit install               # enable git hooks (ruff + pyrefly)
+pre-commit install               # enable git hooks (ruff, pyrefly, plan validation)
 ```
 
 Lint, format, and type checks run via pre-commit hooks and in CI (Python 3.14).
