@@ -15,10 +15,6 @@ uv run pyrefly check             # type check (strict preset)
 pre-commit install               # enable git hooks (ruff, pyrefly, plan validation)
 ```
 
-Lint, format, and type checks run via pre-commit hooks and in CI (Python 3.14).
-Pyrefly runs the `strict` preset over the whole repo; `tests/**` relaxes
-`implicit-any` so unannotated fixture params don't force annotations.
-
 ## Package Structure
 
 - `tools/functions.py` - Convenience module re-exporting all subpackage functions
@@ -26,10 +22,9 @@ Pyrefly runs the `strict` preset over the whole repo; `tests/**` relaxes
 - `tools/dataframes/` - Frequency tables (`dft.py`), descriptive stats (`describe.py`), inspection, reshaping, dates, sessions, display
 - `tools/plots/` - Settings, plotting helpers (`charts.py`), palettes, styles, and `set_theme` (`palettes.py`), HUSL conversions for the `dark:`/`light:` palettes (`_husl.py`, keeps its MIT notice), bootstrap estimates (`estimate.py`), seaborn's beeswarm and letter values (`_seaborn_port.py`, keeps seaborn's BSD notice), shared data and axes helpers (`_common.py`), core plots (`core.py`), axes helpers (`axes.py`), heatmaps (`heatmaps.py`)
 - `tools/stats/` - Parametric (`parametric.py`) and nonparametric (`nonparametric.py`) tests
-- `tools/utils/` - Printing, timing, text processing, Jupyter utilities
+- `tools/utils/` - Printing, timing, text processing, Jupyter utilities, QR codes (`qr.py`)
 
 ## Design
 
 - Polars-first: IO and helpers work in polars end-to-end
 - No pandas: neither the package nor its dependencies load pandas (`tests/test_imports.py` guards it); seaborn and statsmodels are reimplemented, checked against fixtures recorded by `tests/fixtures/record_reference.py`
-- Versioning managed with [stanza](https://github.com/gitronald/stanza)
