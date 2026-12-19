@@ -14,11 +14,11 @@ authors = [
 dependencies = [
   "numpy>=2.5.0,<2.6.0",
   "matplotlib>=3.11.0,<3.12.0",
-  "ujson>=6.0.0,<6.1.0",
-  "duckdb>=1.5.4,<1.6.0",
+  "ujson>=6.0.0,<6.2.0",
+  "duckdb>=1.5.4,<2.1.0",
   "scipy>=1.18.0,<1.19.0",
-  "ipython>=9.17.1,<9.18.0",
-  "polars>=2.1.0,<2.2.0",
+  "ipython>=9.17.1,<9.20.0",
+  "polars>=2.1.0,<2.3.0",
   # duckdb's relation.pl() converts through pyarrow (tools.io.sql)
   "pyarrow>=26.0.0,<26.1.0",
 ]
@@ -46,7 +46,7 @@ dev = [
   # Same minor as the ruff-pre-commit rev in .pre-commit-config.yaml; bump the two together.
   "ruff>=0.17.1,<0.18.0",
   "qrcode[pil]>=8.2,<8.3",
-  "pyrefly>=1.4.0,<1.5.0",
+  "pyrefly>=1.4.0,<1.6.0",
   "pre-commit>=4.7.0,<4.8.0",
 ]
 
