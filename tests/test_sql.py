@@ -117,7 +117,7 @@ class TestCreateParquetView:
 
         # Verify the view was created
         con = duckdb.connect(temp_duckdb)
-        result = con.sql("SELECT COUNT(*) FROM test_view").fetchone()
+        result = con.execute("SELECT COUNT(*) FROM test_view").fetchone()
         assert result is not None
         assert result[0] == 5
         con.close()
@@ -134,7 +134,7 @@ class TestCreateParquetView:
         )
 
         # Verify the view was created
-        result = con.sql("SELECT COUNT(*) FROM test_view").fetchone()
+        result = con.execute("SELECT COUNT(*) FROM test_view").fetchone()
         assert result is not None
         assert result[0] == 5
         con.close()
@@ -150,7 +150,7 @@ class TestCreateParquetView:
 
         # Verify the view exists with custom name
         con = duckdb.connect(temp_duckdb)
-        result = con.sql("SELECT COUNT(*) FROM custom_view_name").fetchone()
+        result = con.execute("SELECT COUNT(*) FROM custom_view_name").fetchone()
         assert result is not None
         assert result[0] == 5
         con.close()
@@ -175,7 +175,7 @@ class TestCreateParquetView:
 
         # Verify view still works
         con = duckdb.connect(temp_duckdb)
-        result = con.sql("SELECT COUNT(*) FROM test_view").fetchone()
+        result = con.execute("SELECT COUNT(*) FROM test_view").fetchone()
         assert result is not None
         assert result[0] == 5
         con.close()
@@ -223,7 +223,7 @@ class TestCreateParquetsView:
 
         # Verify the view contains data from all files
         con = duckdb.connect(temp_duckdb)
-        result = con.sql("SELECT COUNT(*) FROM combined_view").fetchone()
+        result = con.execute("SELECT COUNT(*) FROM combined_view").fetchone()
         assert result is not None
         assert result[0] == 15  # 3 files * 5 rows each
         con.close()
@@ -240,7 +240,7 @@ class TestCreateParquetsView:
         )
 
         # Verify the view was created
-        result = con.sql("SELECT COUNT(*) FROM combined_view").fetchone()
+        result = con.execute("SELECT COUNT(*) FROM combined_view").fetchone()
         assert result is not None
         assert result[0] == 15
         con.close()
@@ -256,7 +256,7 @@ class TestCreateParquetsView:
 
         # Verify the view was created
         con = duckdb.connect(temp_duckdb)
-        result = con.sql("SELECT COUNT(*) FROM single_view").fetchone()
+        result = con.execute("SELECT COUNT(*) FROM single_view").fetchone()
         assert result is not None
         assert result[0] == 5
         con.close()
@@ -551,7 +551,7 @@ class TestBackwardsCompatibility:
 
         # Verify it worked
         con = duckdb.connect(temp_duckdb)
-        result = con.sql("SELECT COUNT(*) FROM test_view").fetchone()
+        result = con.execute("SELECT COUNT(*) FROM test_view").fetchone()
         assert result is not None
         assert result[0] == 5
         con.close()
