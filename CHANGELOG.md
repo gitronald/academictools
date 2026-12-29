@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Requires ipython 9.19, polars 2.2, and ujson 6.1. The `qr` extra requires qrcode 8.3, which may draw a different, equally valid code for the same data.
+- Requires duckdb 2.0, ipython 9.19, polars 2.2, and ujson 6.1. The `qr` extra requires qrcode 8.3, which may draw a different, equally valid code for the same data. A new database file made with duckdb 2.0 cannot be opened by 1.5; existing files stay readable by both.
 
 ## [0.9.5] - 2026-11-16
 
