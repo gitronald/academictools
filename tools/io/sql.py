@@ -52,7 +52,7 @@ def check_duckdb_settings() -> None:
         None: Settings are displayed via IPython.display
     """
     with pl.Config(tbl_rows=-1):
-        tab = duckdb.query("SELECT * FROM duckdb_settings()").pl()
+        tab = duckdb.default_connection().sql("SELECT * FROM duckdb_settings()").pl()
         display(tab)
 
 
@@ -245,7 +245,11 @@ def get_columns(
         >>> con.close()
     """
     if fp_parquet:
-        return duckdb.sql(f"SELECT * FROM '{fp_parquet}' LIMIT 0;").pl()
+        return (
+            duckdb.default_connection()
+            .sql(f"SELECT * FROM '{fp_parquet}' LIMIT 0;")
+            .pl()
+        )
     elif duckdb_con and view_name:
         return duckdb_con.sql(f'DESCRIBE "{view_name}";').pl()
     else:
@@ -397,5 +401,5 @@ def load_serp(
     sql_query = f'{select_str} FROM "{view_name}" WHERE "serp_id" = ?'
     if verbose:
         print(sql_query)
-    result = duckdb_con.execute(sql_query, [serp_id]).pl()
+    result = duckdb_con.sql(sql_query, params=[serp_id]).pl()
     return result.row(0, named=True) if not result.is_empty() else None
